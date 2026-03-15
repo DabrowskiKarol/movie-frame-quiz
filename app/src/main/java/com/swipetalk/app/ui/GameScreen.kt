@@ -5,6 +5,8 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -22,6 +24,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.weight
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -68,7 +71,6 @@ import com.swipetalk.app.model.QuestionCard
 import com.swipetalk.app.model.SwipeOutcome
 import com.swipetalk.app.viewmodel.GameUiState
 import com.swipetalk.app.viewmodel.GameViewModel
-import kotlin.math.abs
 import kotlinx.coroutines.launch
 
 @Composable
@@ -260,7 +262,7 @@ private fun SwipeDeck(
         }
 
         Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-            cards.drop(1).take(2).reversed().forEachIndexed { index, card ->
+            cards.drop(1).take(2).reversed().forEachIndexed { index, _ ->
                 Surface(
                     modifier = Modifier
                         .fillMaxWidth(0.94f + index * 0.03f)
@@ -317,7 +319,6 @@ private fun SwipeDeck(
                             ),
                         )
                         .background(Color.White.copy(alpha = 0.74f)),
-                        ,
                 ) {
                     Column(
                         modifier = Modifier
@@ -330,7 +331,7 @@ private fun SwipeDeck(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalAlignment = Alignment.CenterHorizontally,
                         ) {
-                            Text("“", fontSize = MaterialTheme.typography.headlineLarge.fontSize * 1.3f, color = MaterialTheme.colorScheme.primary.copy(alpha = 0.18f))
+                            Text("\"", fontSize = MaterialTheme.typography.headlineLarge.fontSize * 1.3f, color = MaterialTheme.colorScheme.primary.copy(alpha = 0.18f))
                             Spacer(Modifier.height(16.dp))
                             Text(
                                 topCard.prompt,
@@ -417,7 +418,7 @@ private fun QuickActions(
     GlassPanel {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             IconButton(onClick = onShare) { Icon(Icons.Rounded.Share, contentDescription = "Share") }
-            IconButton(onClick = onFavorite) { Icon(Icons.Rounded.Bookmark, contentDescription = "Favorite", tint = if (isFavorite) MaterialTheme.colorScheme.primary else LocalContentColor.current) }
+            IconButton(onClick = onFavorite) { Icon(Icons.Rounded.Bookmark, contentDescription = "Favorite", tint = if (isFavorite) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.secondary) }
             IconButton(onClick = onReshuffle) { Icon(Icons.Rounded.Refresh, contentDescription = "Shuffle") }
         }
         Spacer(Modifier.height(10.dp))
@@ -462,7 +463,7 @@ private fun AssistPill(text: String) {
 @Composable
 private fun ModePill(label: String, active: Boolean, onClick: () -> Unit) {
     Surface(
-        onClick = onClick,
+        modifier = Modifier.clickable(onClick = onClick),
         shape = RoundedCornerShape(18.dp),
         color = if (active) MaterialTheme.colorScheme.primary.copy(alpha = 0.14f) else MaterialTheme.colorScheme.surface.copy(alpha = 0.88f),
         border = BorderStroke(1.dp, if (active) MaterialTheme.colorScheme.primary.copy(alpha = 0.35f) else MaterialTheme.colorScheme.outline.copy(alpha = 0.3f)),

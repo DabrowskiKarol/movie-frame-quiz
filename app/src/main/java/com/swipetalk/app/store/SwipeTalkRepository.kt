@@ -11,6 +11,7 @@ import com.swipetalk.app.model.QuestionKind
 import com.swipetalk.app.model.QuestionSource
 import com.swipetalk.app.model.QuestionCategory
 import com.swipetalk.app.model.StoredCustomQuestion
+import com.swipetalk.app.model.asGameSettings
 import java.time.LocalDate
 import java.util.UUID
 import kotlin.random.Random
@@ -96,7 +97,7 @@ class SwipeTalkRepository(private val context: Context) {
             .filter { it.source == QuestionSource.CURATED }
             .filter { categoryFor(it.categoryId)?.let { category -> isUnlocked(category, state) } == true }
             .filter { canShowCard(it, state) }
-            .ifEmpty { curatedDecks.values.flatten() }
+            .ifEmpty { curatedDecks.values.flatten().filter { !it.spicy } }
         val index = (LocalDate.now().toEpochDay() % pool.size).toInt()
         return pool[index].copy(id = "daily-${pool[index].id}", source = QuestionSource.DAILY)
     }
@@ -140,8 +141,7 @@ class SwipeTalkRepository(private val context: Context) {
             }
         }
         val combined = (curated + custom).filter { canShowCard(it, state) }
-        val pool = if (combined.isEmpty()) curated else combined
-        return pool.shuffled(Random(shuffleSeed))
+        return combined.shuffled(Random(shuffleSeed))
     }
 
     fun canSwipe(categoryId: String, state: PersistedState = normalizedState()): Boolean {

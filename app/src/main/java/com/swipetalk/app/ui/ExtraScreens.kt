@@ -213,7 +213,7 @@ internal fun ProfileScreen(
         item {
             SectionHeader(title = "Multiplayer", subtitle = "Turn indicator")
             GlassPanel {
-                Text(state.settings.players.joinToString("  •  "))
+                Text(state.settings.players.joinToString(" | "))
                 Spacer(Modifier.height(12.dp))
                 Button(onClick = { showPlayersDialog = true }) { Text("Edit Players") }
             }

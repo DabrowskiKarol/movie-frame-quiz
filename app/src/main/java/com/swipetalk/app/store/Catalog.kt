@@ -120,7 +120,7 @@ object Catalog {
         val mixed = blueprints.flatMapIndexed { index, blueprint ->
             allDecks[blueprint.category.id].orEmpty()
                 .drop((index * 3) % 10)
-                .take(5)
+                .take(if (index < 5) 6 else 5)
         }
         return mixed.take(100).mapIndexed { index, card ->
             card.copy(id = "ultimate-$index-${card.id}", categoryId = UltimateMixId, source = QuestionSource.CURATED)
