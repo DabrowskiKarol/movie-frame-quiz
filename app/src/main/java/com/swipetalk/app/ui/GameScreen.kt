@@ -29,11 +29,10 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.ArrowBack
+import androidx.compose.material.icons.rounded.ArrowForward
 import androidx.compose.material.icons.rounded.Bookmark
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Share
-import androidx.compose.material.icons.rounded.SwipeLeft
-import androidx.compose.material.icons.rounded.SwipeRight
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
@@ -355,13 +354,13 @@ private fun SwipeDeck(
                                 horizontalArrangement = Arrangement.SpaceBetween,
                             ) {
                                 ActionBubble(
-                                    icon = Icons.Rounded.SwipeLeft,
+                                    icon = Icons.Rounded.ArrowBack,
                                     label = "Skip",
                                     tint = MaterialTheme.colorScheme.secondary,
                                     alpha = 0.5f + skipAlpha * 0.5f,
                                 ) { runSwipe(SwipeOutcome.SKIP) }
                                 ActionBubble(
-                                    icon = Icons.Rounded.SwipeRight,
+                                    icon = Icons.Rounded.ArrowForward,
                                     label = "Answer",
                                     tint = MaterialTheme.colorScheme.primary,
                                     alpha = 0.5f + answerAlpha * 0.5f,

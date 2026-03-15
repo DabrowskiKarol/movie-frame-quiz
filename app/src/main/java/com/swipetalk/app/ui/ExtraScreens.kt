@@ -274,6 +274,13 @@ internal fun PremiumScreen(
             GlassPanel { Text(feature, style = MaterialTheme.typography.titleMedium) }
         }
         item {
+            GlassPanel {
+                Text("Expansion Packs", color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
+                Spacer(Modifier.height(8.dp))
+                Text("Weekly packs, seasonal decks and party expansions slot naturally into the premium flow.")
+            }
+        }
+        item {
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 PricingCard("MONTHLY", "$4.99", "/month", false, modifier = Modifier.weight(1f))
                 PricingCard("YEARLY", "$29.99", "/year", true, modifier = Modifier.weight(1f))

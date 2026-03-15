@@ -30,7 +30,6 @@ import androidx.compose.material.icons.rounded.Bedtime
 import androidx.compose.material.icons.rounded.Casino
 import androidx.compose.material.icons.rounded.Celebration
 import androidx.compose.material.icons.rounded.CompareArrows
-import androidx.compose.material.icons.rounded.Diamond
 import androidx.compose.material.icons.rounded.EmojiEvents
 import androidx.compose.material.icons.rounded.FamilyRestroom
 import androidx.compose.material.icons.rounded.Favorite
@@ -401,5 +400,5 @@ internal fun categoryIcon(iconKey: String): ImageVector = when (iconKey) {
     "heart-outline" -> Icons.Rounded.FavoriteBorder
     "shuffle" -> Icons.Rounded.Casino
     "all_inclusive" -> Icons.Rounded.AllInclusive
-    else -> Icons.Rounded.Diamond
+    else -> Icons.Rounded.Star
 }
