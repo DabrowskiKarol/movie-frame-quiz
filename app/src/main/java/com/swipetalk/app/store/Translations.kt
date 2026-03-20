@@ -225,7 +225,7 @@ object Translations {
             "spin_deck" to "Losuj talię",
             "crowd_favorites" to "Ulubione",
             "built_social" to "Stworzone dla towarzystwa",
-            "drinking_twist" -> " Dodatek alkoholowy: przegrany głosowania pije łyka.",
+            "drinking_twist" to " Dodatek alkoholowy: przegrany głosowania pije łyka.",
             "mood_playful" to "Zabawny",
             "mood_deep" to "Głęboki",
             "mood_flirty" to "Flirciarski",
@@ -431,7 +431,7 @@ object Translations {
                 "ice-breakers" -> "Ледоколы"
                 "party-mode" -> "Режим вечеринки"
                 "would-you-rather" -> "Что бы вы выбрали?"
-                "truth-questions" -> "Вопросы правды"
+                "truth-questions" -> "Вопросы правdy"
                 "challenges" -> "Вызовы"
                 "ultimate-mix" -> "Ультимативный микс"
                 else -> default
@@ -645,7 +645,7 @@ object Translations {
                 "the song that flips the whole room" -> "piosenka, która zmienia nastrój całego pokoju"
                 "the chaos moment you secretly hope happens" -> "moment chaosu, na który potajemnie liczysz"
                 "the drink or snack that defines the night" -> "napój lub przekąska, która definiuje noc"
-                "the friend most likely to disappear and return legendary" -> "przyjaciel, który najpewniej zniknie i wróci jako legenda"
+                "the friend most likely to disappear and return legendary" -> "приjaciel, który najpewniej zniknie i wróci jako legenda"
                 "the last-minute decision that creates the best stories" -> "decyzja w ostatniej chwili, która tworzy najlepsze historie"
                 "the dance move you can defend with confidence" -> "ruch taneczny, którego możesz bronić z pewnością siebie"
                 "the party rule nobody says out loud" -> "zasada imprezowa, o której nikt nie mówi głośno"
@@ -655,7 +655,7 @@ object Translations {
                 "know every group chat secret from the last year" -> "znać każdy sekret z czatów grupowych z ostatniego roku"
                 "swap lives with your funniest friend for a weekend" -> "zamienić się życiem z najzabawniejszym przyjacielem na weekend"
                 "always choose the playlist or always choose the destination" -> "zawsze wybierać playlistę czy zawsze wybierać cel podrży"
-                "relive your best vacation or your best birthday" -> "przeżyć ponownie najlepsze wakacje czy najlepsze urodziny"
+                "relive your best vacation or your best birthday" -> "przeżyć ponownie najlepsze wakacje czy najlepsze urodny"
                 "win every debate or every dare" -> "wygrywać każdą debatę czy każde wyzwanie"
                 "be the mystery guest or the last one to arrive" -> "być tajemniczym gościem czy ostatnią osobą, która przychodzi"
                 "have perfect honesty or perfect timing" -> "mieć idealną szczerość czy idealne wyczucie czasu"

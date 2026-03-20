@@ -76,6 +76,7 @@ fun SwipeTalkApp() {
         },
     ) { padding ->
         ScreenBackdrop(modifier = Modifier.padding(padding)) {
+            val lang = uiState.value.settings.language
             NavHost(navController = navController, startDestination = PlayRoute) {
                 composable(PlayRoute) {
                     PlayScreen(
@@ -102,8 +103,8 @@ fun SwipeTalkApp() {
                 composable(StoriesRoute) {
                     StoriesScreen(
                         state = uiState.value,
-                        onShareQuestion = { shareText(context, "${it.prompt}\n\nSwipeTalk") },
-                        onShareInvite = { shareText(context, "Join my SwipeTalk room: ${uiState.value.inviteLink}") },
+                        onShareQuestion = { shareText(context, "${it.prompt}\n\nSwipeTalk", lang) },
+                        onShareInvite = { shareText(context, "Join my SwipeTalk room: ${uiState.value.inviteLink}", lang) },
                     )
                 }
                 composable(ProfileRoute) {
@@ -133,6 +134,7 @@ fun SwipeTalkApp() {
                             mainViewModel.setPremiumPreview(true)
                             navController.popBackStack()
                         },
+                        lang = lang,
                     )
                 }
                 composable("$GameRoute/{categoryId}") {

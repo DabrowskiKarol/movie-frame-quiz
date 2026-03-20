@@ -14,5 +14,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "SwipeTalk"
+rootProject.name = "CotoZaKadr"
 include(":app")
+project(":app").projectDir = file("cotoapp")
