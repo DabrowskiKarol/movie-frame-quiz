@@ -1,0 +1,57 @@
+com.swipetalk.app-ui-tooling-data-release-0 C:\Users\User\.gradle\caches\9.0-milestone-1\transforms\012c575a32b2bf9cb3de0a7de21e2fde\transformed\ui-tooling-data-release\res
+com.swipetalk.app-foundation-layout-release-1 C:\Users\User\.gradle\caches\9.0-milestone-1\transforms\03cb5b8c952952a9ba12e1107db59f25\transformed\foundation-layout-release\res
+com.swipetalk.app-lifecycle-viewmodel-ktx-2.8.4-2 C:\Users\User\.gradle\caches\9.0-milestone-1\transforms\0b1af2e6edb2e02218215ab727e81b5f\transformed\lifecycle-viewmodel-ktx-2.8.4\res
+com.swipetalk.app-material-icons-core-release-3 C:\Users\User\.gradle\caches\9.0-milestone-1\transforms\17a2708f56d70222f1634316d277a1a9\transformed\material-icons-core-release\res
+com.swipetalk.app-ui-geometry-release-4 C:\Users\User\.gradle\caches\9.0-milestone-1\transforms\1f07349b7788d6b79cf8929089e0384b\transformed\ui-geometry-release\res
+com.swipetalk.app-animation-release-5 C:\Users\User\.gradle\caches\9.0-milestone-1\transforms\232d2bdb91f97c130cc6cd652f13630e\transformed\animation-release\res
+com.swipetalk.app-foundation-release-6 C:\Users\User\.gradle\caches\9.0-milestone-1\transforms\24621b513c89b565302c2120d0b90ad2\transformed\foundation-release\res
+com.swipetalk.app-navigation-compose-2.7.7-7 C:\Users\User\.gradle\caches\9.0-milestone-1\transforms\27ee5eea1ee76df8ed666c1ef66442bf\transformed\navigation-compose-2.7.7\res
+com.swipetalk.app-emoji2-1.3.0-8 C:\Users\User\.gradle\caches\9.0-milestone-1\transforms\27f4190e4f3cc12abfe7a8e762b38bb7\transformed\emoji2-1.3.0\res
+com.swipetalk.app-savedstate-ktx-1.2.1-9 C:\Users\User\.gradle\caches\9.0-milestone-1\transforms\2829eba11c4964b58f586bed97a95a01\transformed\savedstate-ktx-1.2.1\res
+com.swipetalk.app-lifecycle-process-2.8.4-10 C:\Users\User\.gradle\caches\9.0-milestone-1\transforms\2ad80aeb508a4ebb87418a36adaa48d4\transformed\lifecycle-process-2.8.4\res
+com.swipetalk.app-runtime-release-11 C:\Users\User\.gradle\caches\9.0-milestone-1\transforms\2e3b38fa3785727a08ca9c8020b47ffd\transformed\runtime-release\res
+com.swipetalk.app-ui-tooling-release-12 C:\Users\User\.gradle\caches\9.0-milestone-1\transforms\2e46273f8d056d1434bbb3a8dc358949\transformed\ui-tooling-release\res
+com.swipetalk.app-annotation-experimental-1.4.0-13 C:\Users\User\.gradle\caches\9.0-milestone-1\transforms\2fc9bfe64a3e35d30b8ed451f4222662\transformed\annotation-experimental-1.4.0\res
+com.swipetalk.app-lifecycle-livedata-core-2.8.4-14 C:\Users\User\.gradle\caches\9.0-milestone-1\transforms\34e8237e7fb79dafbda21b6f57b0bcb1\transformed\lifecycle-livedata-core-2.8.4\res
+com.swipetalk.app-ui-release-15 C:\Users\User\.gradle\caches\9.0-milestone-1\transforms\455e996529b20c14c55c755614a36f61\transformed\ui-release\res
+com.swipetalk.app-customview-poolingcontainer-1.0.0-16 C:\Users\User\.gradle\caches\9.0-milestone-1\transforms\4bbb2eeb2547f259293df92a31a53f2a\transformed\customview-poolingcontainer-1.0.0\res
+com.swipetalk.app-animation-core-release-17 C:\Users\User\.gradle\caches\9.0-milestone-1\transforms\4bf86c87c18cb24869342a17e39b3b4d\transformed\animation-core-release\res
+com.swipetalk.app-ui-test-manifest-1.6.8-18 C:\Users\User\.gradle\caches\9.0-milestone-1\transforms\5cbc5bcb53a3fec64ec02701401f06e9\transformed\ui-test-manifest-1.6.8\res
+com.swipetalk.app-ui-graphics-release-19 C:\Users\User\.gradle\caches\9.0-milestone-1\transforms\6395eac64680be74f8f41ce369f7d38a\transformed\ui-graphics-release\res
+com.swipetalk.app-ui-tooling-preview-release-20 C:\Users\User\.gradle\caches\9.0-milestone-1\transforms\655f3d9ffbf20beaa8efaf82d9c69a13\transformed\ui-tooling-preview-release\res
+com.swipetalk.app-ui-util-release-21 C:\Users\User\.gradle\caches\9.0-milestone-1\transforms\68c6990f8d2f1bf08b99a2117619744e\transformed\ui-util-release\res
+com.swipetalk.app-datastore-preferences-release-22 C:\Users\User\.gradle\caches\9.0-milestone-1\transforms\6a510238d98c0336fe36affd6a481a56\transformed\datastore-preferences-release\res
+com.swipetalk.app-ui-unit-release-23 C:\Users\User\.gradle\caches\9.0-milestone-1\transforms\6ac4ffb3e1579dc3e11be41cbc136515\transformed\ui-unit-release\res
+com.swipetalk.app-core-runtime-2.2.0-24 C:\Users\User\.gradle\caches\9.0-milestone-1\transforms\6cd421f722d2410cf3cc4759686d48e8\transformed\core-runtime-2.2.0\res
+com.swipetalk.app-lifecycle-runtime-release-25 C:\Users\User\.gradle\caches\9.0-milestone-1\transforms\715f3254f1205492a426c5eddcfa3b87\transformed\lifecycle-runtime-release\res
+com.swipetalk.app-material3-release-26 C:\Users\User\.gradle\caches\9.0-milestone-1\transforms\7662826ffbeea0306673961e3bb3bafa\transformed\material3-release\res
+com.swipetalk.app-datastore-release-27 C:\Users\User\.gradle\caches\9.0-milestone-1\transforms\7ae0953440d6c47392878ce731e07608\transformed\datastore-release\res
+com.swipetalk.app-startup-runtime-1.1.1-28 C:\Users\User\.gradle\caches\9.0-milestone-1\transforms\7da145f14ddeacac8032f19a0ec16e16\transformed\startup-runtime-1.1.1\res
+com.swipetalk.app-profileinstaller-1.3.1-29 C:\Users\User\.gradle\caches\9.0-milestone-1\transforms\824a6bd3f5729f5c357e9a84f2803d4a\transformed\profileinstaller-1.3.1\res
+com.swipetalk.app-material-icons-extended-release-30 C:\Users\User\.gradle\caches\9.0-milestone-1\transforms\84e4ca5ca0d7efb68daac5f82a95b5d6\transformed\material-icons-extended-release\res
+com.swipetalk.app-activity-1.9.1-31 C:\Users\User\.gradle\caches\9.0-milestone-1\transforms\8502405708190dfbc684de06d3727495\transformed\activity-1.9.1\res
+com.swipetalk.app-activity-ktx-1.9.1-32 C:\Users\User\.gradle\caches\9.0-milestone-1\transforms\8a6a58e77aa7487ce553aa85e1f0af4a\transformed\activity-ktx-1.9.1\res
+com.swipetalk.app-material-release-33 C:\Users\User\.gradle\caches\9.0-milestone-1\transforms\90c4fd860d5a5c17ce1177671d56dc72\transformed\material-release\res
+com.swipetalk.app-activity-compose-1.9.1-34 C:\Users\User\.gradle\caches\9.0-milestone-1\transforms\93f4b19ca21df521e78ef7ce1688c75f\transformed\activity-compose-1.9.1\res
+com.swipetalk.app-core-ktx-1.13.1-35 C:\Users\User\.gradle\caches\9.0-milestone-1\transforms\a0d576bda675e6400f1d5e15f33752e7\transformed\core-ktx-1.13.1\res
+com.swipetalk.app-ui-text-release-36 C:\Users\User\.gradle\caches\9.0-milestone-1\transforms\a1b1b0f4a59a411212ef2b5391b71fa7\transformed\ui-text-release\res
+com.swipetalk.app-savedstate-1.2.1-37 C:\Users\User\.gradle\caches\9.0-milestone-1\transforms\a74d0c0301eb12f6446cd6c743f55a3d\transformed\savedstate-1.2.1\res
+com.swipetalk.app-material-ripple-release-38 C:\Users\User\.gradle\caches\9.0-milestone-1\transforms\b13ac1f40dde991a76f6f91c94368340\transformed\material-ripple-release\res
+com.swipetalk.app-navigation-runtime-2.7.7-39 C:\Users\User\.gradle\caches\9.0-milestone-1\transforms\bf7e1d3e2c42778ae1738695035a14ac\transformed\navigation-runtime-2.7.7\res
+com.swipetalk.app-navigation-common-2.7.7-40 C:\Users\User\.gradle\caches\9.0-milestone-1\transforms\c9138d22375c08eae79e7a8a3b9e7bfb\transformed\navigation-common-2.7.7\res
+com.swipetalk.app-core-1.13.1-41 C:\Users\User\.gradle\caches\9.0-milestone-1\transforms\cb83fab9b792cb1ab6dac32ed949056c\transformed\core-1.13.1\res
+com.swipetalk.app-runtime-saveable-release-42 C:\Users\User\.gradle\caches\9.0-milestone-1\transforms\cd97fd2d4aeec55a38ff22d5939ac4a8\transformed\runtime-saveable-release\res
+com.swipetalk.app-lifecycle-viewmodel-compose-release-43 C:\Users\User\.gradle\caches\9.0-milestone-1\transforms\cfbe1d5409c6bc7c4b8f710649b4b9b7\transformed\lifecycle-viewmodel-compose-release\res
+com.swipetalk.app-lifecycle-viewmodel-release-44 C:\Users\User\.gradle\caches\9.0-milestone-1\transforms\d5d154a54f7929a94335f088533a99f9\transformed\lifecycle-viewmodel-release\res
+com.swipetalk.app-datastore-core-release-45 C:\Users\User\.gradle\caches\9.0-milestone-1\transforms\de0090fb2205bc43fd6903711c9433ba\transformed\datastore-core-release\res
+com.swipetalk.app-lifecycle-viewmodel-savedstate-2.8.4-46 C:\Users\User\.gradle\caches\9.0-milestone-1\transforms\efddc05f341ab59271c028e372809e8b\transformed\lifecycle-viewmodel-savedstate-2.8.4\res
+com.swipetalk.app-lifecycle-runtime-ktx-release-47 C:\Users\User\.gradle\caches\9.0-milestone-1\transforms\f5054f3e03fac5a7623592522101ef03\transformed\lifecycle-runtime-ktx-release\res
+com.swipetalk.app-navigation-runtime-ktx-2.7.7-48 C:\Users\User\.gradle\caches\9.0-milestone-1\transforms\f55e848744c3aa9b729877506f606f3f\transformed\navigation-runtime-ktx-2.7.7\res
+com.swipetalk.app-navigation-common-ktx-2.7.7-49 C:\Users\User\.gradle\caches\9.0-milestone-1\transforms\fbb7bec472f4f14a97ea773c7a0dbbeb\transformed\navigation-common-ktx-2.7.7\res
+com.swipetalk.app-lifecycle-runtime-compose-release-50 C:\Users\User\.gradle\caches\9.0-milestone-1\transforms\ffaf14593a68b2c86e9848c9e63d992b\transformed\lifecycle-runtime-compose-release\res
+com.swipetalk.app-resValues-51 D:\OneDrive - Wojskowa Akademia Techniczna\Dokumenty\Playground\app\build\generated\res\resValues\debug
+com.swipetalk.app-packageDebugResources-52 D:\OneDrive - Wojskowa Akademia Techniczna\Dokumenty\Playground\app\build\intermediates\incremental\debug\packageDebugResources\merged.dir
+com.swipetalk.app-packageDebugResources-53 D:\OneDrive - Wojskowa Akademia Techniczna\Dokumenty\Playground\app\build\intermediates\incremental\debug\packageDebugResources\stripped.dir
+com.swipetalk.app-debug-54 D:\OneDrive - Wojskowa Akademia Techniczna\Dokumenty\Playground\app\build\intermediates\merged_res\debug\mergeDebugResources
+com.swipetalk.app-debug-55 D:\OneDrive - Wojskowa Akademia Techniczna\Dokumenty\Playground\app\src\debug\res
+com.swipetalk.app-main-56 D:\OneDrive - Wojskowa Akademia Techniczna\Dokumenty\Playground\app\src\main\res

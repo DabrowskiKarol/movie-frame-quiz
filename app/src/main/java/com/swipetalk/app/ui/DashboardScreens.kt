@@ -17,7 +17,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.weight
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
@@ -61,6 +60,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -68,6 +68,7 @@ import androidx.compose.ui.unit.sp
 import com.swipetalk.app.model.AccessTier
 import com.swipetalk.app.model.QuestionCard
 import com.swipetalk.app.model.QuestionCategory
+import com.swipetalk.app.store.Translations
 import com.swipetalk.app.ui.theme.GlassWhite
 import com.swipetalk.app.viewmodel.MainUiState
 
@@ -77,6 +78,7 @@ internal fun PlayScreen(
     onOpenCategory: (QuestionCategory) -> Unit,
     onOpenPremium: () -> Unit,
 ) {
+    val lang = state.settings.language
     LazyColumn(
         modifier = Modifier.statusBarsPadding(),
         contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 12.dp, bottom = 120.dp),
@@ -100,13 +102,13 @@ internal fun PlayScreen(
                         }
                     }
                     Column {
-                        Text("WELCOME BACK", color = MaterialTheme.colorScheme.secondary, fontSize = 11.sp)
-                        Text("Ready to Swipe?", style = MaterialTheme.typography.headlineMedium)
+                        Text(Translations.get("welcome_back", lang), color = MaterialTheme.colorScheme.secondary, fontSize = 11.sp)
+                        Text(Translations.get("ready_to_swipe", lang), style = MaterialTheme.typography.headlineMedium)
                     }
                 }
                 AssistChip(
                     onClick = onOpenPremium,
-                    label = { Text(if (state.premiumUnlocked) "PREMIUM" else "PRO") },
+                    label = { Text(if (state.premiumUnlocked) "PREMIUM" else Translations.get("pro", lang)) },
                     colors = AssistChipDefaults.assistChipColors(
                         containerColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.14f),
                         labelColor = MaterialTheme.colorScheme.primary,
@@ -118,15 +120,15 @@ internal fun PlayScreen(
         if (!state.premiumUnlocked) {
             item {
                 GlassPanel {
-                    Text("Free Today", color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
+                    Text(Translations.get("free_today", lang), color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
                     Spacer(Modifier.height(10.dp))
                     Text(
-                        "Masz jeszcze ${state.remainingDailySwipes} darmowych swipe'ow. Premium odblokowuje wszystkie 20 kategorii i brak limitu dziennego.",
+                        "${state.remainingDailySwipes} " + Translations.get("free_desc", lang),
                         style = MaterialTheme.typography.bodyLarge,
                     )
                     Spacer(Modifier.height(14.dp))
                     Button(onClick = onOpenPremium) {
-                        Text("Unlock Premium")
+                        Text(Translations.get("unlock_premium", lang))
                     }
                 }
             }
@@ -136,6 +138,7 @@ internal fun PlayScreen(
             CategoryCard(
                 category = category,
                 premiumUnlocked = state.premiumUnlocked,
+                lang = lang,
                 onClick = { onOpenCategory(category) },
             )
         }
@@ -150,6 +153,7 @@ internal fun ExploreScreen(
     onRandomDeck: () -> Unit,
     onOpenCategory: (QuestionCategory) -> Unit,
 ) {
+    val lang = state.settings.language
     val moods = listOf("Playful", "Deep", "Flirty", "Chaotic", "Cozy")
 
     LazyColumn(
@@ -158,23 +162,23 @@ internal fun ExploreScreen(
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         item {
-            SectionHeader(title = "Daily Question", subtitle = "Fresh every day")
+            SectionHeader(title = Translations.get("daily_question", lang), subtitle = Translations.get("fresh_every_day", lang))
             state.dailyQuestion?.let { card ->
                 SpotlightCard(
-                    title = "Daily Mode",
+                    title = Translations.get("daily_mode", lang),
                     subtitle = card.prompt,
                     accent = MaterialTheme.colorScheme.primary,
                 ) {
                     Button(onClick = {
                         state.categories.firstOrNull { it.id == card.categoryId }?.let(onOpenCategory)
                     }) {
-                        Text("Open Deck")
+                        Text(Translations.get("open_deck", lang))
                     }
                 }
             }
         }
         item {
-            SectionHeader(title = "AI Generator", subtitle = "Local mood-based spark")
+            SectionHeader(title = Translations.get("ai_generator", lang), subtitle = Translations.get("local_spark", lang))
             GlassPanel {
                 Row(
                     modifier = Modifier.horizontalScroll(rememberScrollState()),
@@ -192,7 +196,7 @@ internal fun ExploreScreen(
                     }
                 }
                 Spacer(Modifier.height(14.dp))
-                Button(onClick = onGenerateAi) { Text("Generate Question") }
+                Button(onClick = onGenerateAi) { Text(Translations.get("generate_question", lang)) }
                 state.generatedQuestion?.let {
                     Spacer(Modifier.height(14.dp))
                     Text(it.prompt, style = MaterialTheme.typography.titleMedium)
@@ -203,20 +207,20 @@ internal fun ExploreScreen(
         }
         item {
             GlassPanel {
-                Text("Party Randomizer", style = MaterialTheme.typography.titleLarge)
+                Text(Translations.get("party_randomizer", lang), style = MaterialTheme.typography.titleLarge)
                 Spacer(Modifier.height(6.dp))
-                Text("Jump straight into a random unlocked deck when the room wants zero setup.")
+                Text(Translations.get("jump_straight", lang))
                 Spacer(Modifier.height(12.dp))
                 Button(onClick = onRandomDeck) {
                     Icon(Icons.Rounded.Shuffle, contentDescription = null)
                     Spacer(Modifier.width(8.dp))
-                    Text("Spin a Deck")
+                    Text(Translations.get("spin_deck", lang))
                 }
             }
         }
-        item { SectionHeader(title = "Trending", subtitle = "Crowd favorites") }
+        item { SectionHeader(title = Translations.get("trending", lang), subtitle = Translations.get("crowd_favorites", lang)) }
         items(state.trendingQuestions.take(4)) { MiniQuestionCard(card = it) }
-        item { SectionHeader(title = "Community Decks", subtitle = "Built to feel social") }
+        item { SectionHeader(title = Translations.get("community_decks", lang), subtitle = Translations.get("built_social", lang)) }
         items(state.communityDecks) { deck ->
             GlassPanel {
                 Row(
@@ -248,6 +252,7 @@ internal fun ExploreScreen(
 internal fun CategoryCard(
     category: QuestionCategory,
     premiumUnlocked: Boolean,
+    lang: String,
     onClick: () -> Unit,
 ) {
     val locked = category.accessTier == AccessTier.PREMIUM && !premiumUnlocked
@@ -303,7 +308,7 @@ internal fun CategoryCard(
                     ),
                     shape = RoundedCornerShape(22.dp),
                 ) {
-                    Text(if (locked) "Unlock" else "Play Now")
+                    Text(if (locked) Translations.get("unlock", lang) else Translations.get("play_now", lang))
                 }
             }
         }

@@ -10,7 +10,7 @@ import com.swipetalk.app.model.QuestionKind
 import com.swipetalk.app.model.QuestionSource
 import kotlin.math.absoluteValue
 
-internal enum class PromptStyle {
+enum class PromptStyle {
     WARM,
     PLAYFUL,
     ROMANTIC,
@@ -32,7 +32,7 @@ internal enum class PromptStyle {
     CHAOTIC,
 }
 
-internal data class DeckBlueprint(
+data class DeckBlueprint(
     val category: QuestionCategory,
     val style: PromptStyle,
     val anchors: List<String>,
@@ -42,13 +42,13 @@ internal data class DeckBlueprint(
 object Catalog {
     const val UltimateMixId = "ultimate-mix"
 
-    private val ultimateMixCategory = QuestionCategory(
+    private fun ultimateMixCategory(lang: String) = QuestionCategory(
         id = UltimateMixId,
-        title = "Ultimate Mix",
-        description = "Best of every deck mixed into one addictive premium shuffle.",
+        title = Translations.translateCategory(UltimateMixId, lang, "Ultimate Mix"),
+        description = Translations.get("ultimate_mix_desc", lang),
         iconKey = "all_inclusive",
         accessTier = AccessTier.PREMIUM,
-        badge = "All-in",
+        badge = Translations.get("ultimate_mix_badge", lang),
         isSpicyDeck = false,
         palette = CategoryPalette(
             cardStart = Color(0xFF11172A),
@@ -59,7 +59,50 @@ object Catalog {
         ),
     )
 
-    private val communityDecksData = listOf(
+    fun categories(lang: String): List<QuestionCategory> {
+        return blueprints.map { bp ->
+            bp.category.copy(
+                title = Translations.translateCategory(bp.category.id, lang, bp.category.title),
+                description = Translations.translateDesc(bp.category.id, lang, bp.category.description)
+            )
+        } + ultimateMixCategory(lang)
+    }
+
+    val blueprints: List<DeckBlueprint> by lazy {
+        DeckSeedsOne.value + DeckSeedsTwo.value
+    }
+
+    fun categoryById(id: String, lang: String): QuestionCategory? = categories(lang).firstOrNull { it.id == id }
+
+    fun deckForCategory(categoryId: String, lang: String): List<QuestionCard> {
+        val blueprint = blueprints.firstOrNull { it.category.id == categoryId } ?: return emptyList()
+        return blueprint.anchors.flatMapIndexed { anchorIndex, anchor ->
+            blueprint.followUps.mapIndexed { followUpIndex, followUp ->
+                createCard(
+                    categoryId = blueprint.category.id,
+                    style = blueprint.style,
+                    anchor = anchor,
+                    followUp = followUp,
+                    position = anchorIndex * blueprint.followUps.size + followUpIndex,
+                    accentSpicy = blueprint.category.isSpicyDeck,
+                    lang = lang
+                )
+            }
+        }
+    }
+
+    fun ultimateMixDeck(allDecks: Map<String, List<QuestionCard>>): List<QuestionCard> {
+        val mixed = blueprints.flatMapIndexed { index, blueprint ->
+            allDecks[blueprint.category.id].orEmpty()
+                .drop((index * 3) % 10)
+                .take(if (index < 5) 6 else 5)
+        }
+        return mixed.take(100).mapIndexed { index, card ->
+            card.copy(id = "ultimate-$index-${card.id}", categoryId = UltimateMixId, source = QuestionSource.CURATED)
+        }
+    }
+
+    fun communityDecks(): List<CommunityDeck> = listOf(
         CommunityDeck(
             id = "community-campus",
             title = "Campus Chaos",
@@ -90,45 +133,6 @@ object Catalog {
         ),
     )
 
-    val blueprints: List<DeckBlueprint> by lazy {
-        DeckSeedsOne.value + DeckSeedsTwo.value
-    }
-
-    val categories: List<QuestionCategory> by lazy {
-        blueprints.map { it.category } + ultimateMixCategory
-    }
-
-    fun categoryById(id: String): QuestionCategory? = categories.firstOrNull { it.id == id }
-
-    fun deckForCategory(categoryId: String): List<QuestionCard> {
-        val blueprint = blueprints.firstOrNull { it.category.id == categoryId } ?: return emptyList()
-        return blueprint.anchors.flatMapIndexed { anchorIndex, anchor ->
-            blueprint.followUps.mapIndexed { followUpIndex, followUp ->
-                createCard(
-                    categoryId = blueprint.category.id,
-                    style = blueprint.style,
-                    anchor = anchor,
-                    followUp = followUp,
-                    position = anchorIndex * blueprint.followUps.size + followUpIndex,
-                    accentSpicy = blueprint.category.isSpicyDeck,
-                )
-            }
-        }
-    }
-
-    fun ultimateMixDeck(allDecks: Map<String, List<QuestionCard>>): List<QuestionCard> {
-        val mixed = blueprints.flatMapIndexed { index, blueprint ->
-            allDecks[blueprint.category.id].orEmpty()
-                .drop((index * 3) % 10)
-                .take(if (index < 5) 6 else 5)
-        }
-        return mixed.take(100).mapIndexed { index, card ->
-            card.copy(id = "ultimate-$index-${card.id}", categoryId = UltimateMixId, source = QuestionSource.CURATED)
-        }
-    }
-
-    fun communityDecks(): List<CommunityDeck> = communityDecksData
-
     fun trendingCards(allDecks: Map<String, List<QuestionCard>>): List<QuestionCard> {
         return blueprints.mapIndexedNotNull { index, blueprint ->
             val deck = allDecks[blueprint.category.id].orEmpty()
@@ -153,9 +157,15 @@ object Catalog {
         followUp: String,
         position: Int,
         accentSpicy: Boolean,
+        lang: String,
     ): QuestionCard {
         val kind = QuestionKind.entries[position % QuestionKind.entries.size]
-        val prompt = buildPrompt(style, anchor, followUp, position)
+        val translatedAnchor = Translations.translateAnchor(anchor, lang)
+        val translatedFollowUp = Translations.translateFollowUp(followUp, lang)
+        
+        val prompt = Translations.translatePrompt(style, translatedAnchor, translatedFollowUp, position % 4, lang)
+            ?: buildPrompt(style, anchor, followUp, position)
+
         val spicy = accentSpicy || (style in setOf(PromptStyle.COZY, PromptStyle.RELATIONSHIP) && position % 5 == 0)
         val safe = !spicy
         return QuestionCard(

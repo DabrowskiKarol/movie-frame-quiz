@@ -44,6 +44,7 @@ private const val StoriesRoute = "stories"
 private const val ProfileRoute = "profile"
 private const val PremiumRoute = "premium"
 private const val GameRoute = "game"
+private const val LanguageRoute = "language"
 
 @Composable
 fun SwipeTalkApp() {
@@ -114,6 +115,14 @@ fun SwipeTalkApp() {
                         onToggleSafe = mainViewModel::setSafeMode,
                         onSavePlayers = mainViewModel::updatePlayers,
                         onAddCustomQuestion = mainViewModel::addCustomQuestion,
+                        onOpenLanguage = { navController.navigate(LanguageRoute) }
+                    )
+                }
+                composable(LanguageRoute) {
+                    LanguageScreen(
+                        currentLanguage = uiState.value.settings.language,
+                        onLanguageSelected = mainViewModel::setLanguage,
+                        onBack = { navController.popBackStack() }
                     )
                 }
                 composable(PremiumRoute) {

@@ -42,14 +42,6 @@ class SwipeTalkRepository(private val context: Context) {
     private val _state = MutableStateFlow(PersistedState())
     val state: StateFlow<PersistedState> = _state.asStateFlow()
 
-    private val curatedDecks: Map<String, List<QuestionCard>> by lazy {
-        val decks = Catalog.blueprints.associate { blueprint ->
-            blueprint.category.id to Catalog.deckForCategory(blueprint.category.id)
-        }.toMutableMap()
-        decks[Catalog.UltimateMixId] = Catalog.ultimateMixDeck(decks)
-        decks
-    }
-
     init {
         scope.launch {
             context.dataStore.data
@@ -62,7 +54,8 @@ class SwipeTalkRepository(private val context: Context) {
         }
     }
 
-    fun categories(): List<QuestionCategory> = Catalog.categories
+    fun categories(state: PersistedState = normalizedState()): List<QuestionCategory> = 
+        Catalog.categories(state.language)
 
     fun communityDecks() = Catalog.communityDecks()
 
@@ -87,22 +80,26 @@ class SwipeTalkRepository(private val context: Context) {
     }
 
     fun trendingCards(state: PersistedState = normalizedState()): List<QuestionCard> {
-        return Catalog.trendingCards(curatedDecks)
-            .filter { card -> isUnlocked(categoryFor(card.categoryId) ?: return@filter false, state) }
-            .filter { card -> canShowCard(card, state) }
+        val allDecks = Catalog.blueprints.associate { it.category.id to Catalog.deckForCategory(it.category.id, state.language) }
+        return Catalog.trendingCards(allDecks)
+            .filter { card -> 
+                val category = categoryFor(card.categoryId, state.language)
+                category != null && isUnlocked(category, state) && canShowCard(card, state)
+            }
     }
 
     fun dailyQuestion(state: PersistedState = normalizedState()): QuestionCard {
         val pool = allCards(state)
             .filter { it.source == QuestionSource.CURATED }
-            .filter { categoryFor(it.categoryId)?.let { category -> isUnlocked(category, state) } == true }
+            .filter { categoryFor(it.categoryId, state.language)?.let { category -> isUnlocked(category, state) } == true }
             .filter { canShowCard(it, state) }
-            .ifEmpty { curatedDecks.values.flatten().filter { !it.spicy } }
+            .ifEmpty { Catalog.deckForCategory("family-fun", state.language).filter { !it.spicy } }
         val index = (LocalDate.now().toEpochDay() % pool.size).toInt()
         return pool[index].copy(id = "daily-${pool[index].id}", source = QuestionSource.DAILY)
     }
 
     fun generateAiQuestion(mood: String, state: PersistedState = normalizedState()): QuestionCard {
+        // AI question generation could also be translated, but for now we keep it as a "composer" logic
         val moods = mapOf(
             "Playful" to ("the unexpected rule this group would invent tonight" to "what makes it instantly iconic"),
             "Deep" to ("the truth you would finally say if the room stayed gentle" to "why it matters right now"),
@@ -125,14 +122,22 @@ class SwipeTalkRepository(private val context: Context) {
     }
 
     fun randomUnlockedCategoryId(state: PersistedState = normalizedState()): String {
-        val available = Catalog.categories
+        val available = Catalog.categories(state.language)
             .filter { it.id != Catalog.UltimateMixId }
             .filter { isUnlocked(it, state) }
         return available.random(Random(System.currentTimeMillis())).id
     }
 
     fun buildDeck(categoryId: String, shuffleSeed: Long, state: PersistedState = normalizedState()): List<QuestionCard> {
-        val curated = curatedDecks[categoryId].orEmpty()
+        val curated = if (categoryId == Catalog.UltimateMixId) {
+            val allDecks = Catalog.blueprints.associate { bp -> 
+                bp.category.id to Catalog.deckForCategory(bp.category.id, state.language) 
+            }
+            Catalog.ultimateMixDeck(allDecks)
+        } else {
+            Catalog.deckForCategory(categoryId, state.language)
+        }
+        
         val custom = state.customQuestions.mapNotNull { question ->
             if (categoryId == Catalog.UltimateMixId || question.categoryId == categoryId) {
                 question.toCard()
@@ -145,7 +150,7 @@ class SwipeTalkRepository(private val context: Context) {
     }
 
     fun canSwipe(categoryId: String, state: PersistedState = normalizedState()): Boolean {
-        val category = categoryFor(categoryId) ?: return false
+        val category = categoryFor(categoryId, state.language) ?: return false
         if (!isUnlocked(category, state)) return false
         if (state.premiumUnlocked) return true
         return remainingDailySwipes(state) > 0
@@ -183,6 +188,10 @@ class SwipeTalkRepository(private val context: Context) {
         updateState { it.copy(premiumUnlocked = enabled) }
     }
 
+    fun setLanguage(languageCode: String) {
+        updateState { it.copy(language = languageCode) }
+    }
+
     fun updatePlayers(raw: String) {
         val players = raw.split(",", "\n")
             .map { it.trim() }
@@ -205,7 +214,7 @@ class SwipeTalkRepository(private val context: Context) {
         }
     }
 
-    private fun categoryFor(categoryId: String): QuestionCategory? = Catalog.categoryById(categoryId)
+    private fun categoryFor(categoryId: String, lang: String): QuestionCategory? = Catalog.categoryById(categoryId, lang)
 
     private fun normalizedState(): PersistedState = normalize(_state.value)
 
@@ -238,7 +247,8 @@ class SwipeTalkRepository(private val context: Context) {
     }
 
     private fun allCards(state: PersistedState): List<QuestionCard> {
-        return curatedDecks.values.flatten() + state.customQuestions.map { it.toCard() }
+        val allCurated = Catalog.blueprints.flatMap { Catalog.deckForCategory(it.category.id, state.language) }
+        return allCurated + state.customQuestions.map { it.toCard() }
     }
 
     private fun StoredCustomQuestion.toCard(): QuestionCard {

@@ -69,6 +69,7 @@ data class GameSettings(
     val drinkingMode: Boolean = false,
     val safeMode: Boolean = true,
     val players: List<String> = listOf("Alex", "Jamie", "Taylor"),
+    val language: String = "en",
 )
 
 data class CommunityDeck(
@@ -99,6 +100,7 @@ data class PersistedState(
     val playerNames: List<String> = listOf("Alex", "Jamie", "Taylor"),
     val dailySwipeDate: String = "",
     val dailySwipeCount: Int = 0,
+    val language: String = "en",
 )
 
 fun PersistedState.asGameSettings(): GameSettings = GameSettings(
@@ -106,4 +108,5 @@ fun PersistedState.asGameSettings(): GameSettings = GameSettings(
     drinkingMode = drinkingMode,
     safeMode = safeMode,
     players = playerNames.ifEmpty { listOf("Alex", "Jamie", "Taylor") },
+    language = language,
 )

@@ -92,6 +92,8 @@ class MainViewModel(application: SwipeTalkApplication) : AndroidViewModel(applic
 
     fun setPremiumPreview(enabled: Boolean) = repository.setPremiumPreview(enabled)
 
+    fun setLanguage(languageCode: String) = repository.setLanguage(languageCode)
+
     fun updatePlayers(raw: String) = repository.updatePlayers(raw)
 
     fun addCustomQuestion(categoryId: String, prompt: String, detail: String, spicy: Boolean) {

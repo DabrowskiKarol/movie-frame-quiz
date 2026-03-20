@@ -12,7 +12,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
@@ -23,13 +23,11 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.weight
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.ArrowBack
-import androidx.compose.material.icons.rounded.ArrowForward
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.automirrored.rounded.ArrowForward
 import androidx.compose.material.icons.rounded.Bookmark
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Share
@@ -57,7 +55,6 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
-import androidx.compose.ui.input.pointer.consume
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
@@ -68,6 +65,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.swipetalk.app.model.QuestionCard
 import com.swipetalk.app.model.SwipeOutcome
+import com.swipetalk.app.store.Translations
 import com.swipetalk.app.viewmodel.GameUiState
 import com.swipetalk.app.viewmodel.GameViewModel
 import kotlinx.coroutines.launch
@@ -80,23 +78,24 @@ internal fun GameRoute(
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
+    val lang = uiState.settings.language
 
     if (uiState.showUpsell) {
         AlertDialog(
             onDismissRequest = viewModel::dismissUpsell,
-            title = { Text("Daily limit reached") },
-            text = { Text("Free tier reached today's swipe cap. Unlock premium for unlimited play and all 20 decks.") },
+            title = { Text(Translations.get("daily_limit_reached", lang)) },
+            text = { Text(Translations.get("daily_limit_desc", lang)) },
             confirmButton = {
                 TextButton(onClick = {
                     viewModel.unlockPreviewPremium()
                     viewModel.dismissUpsell()
                     onOpenPremium()
                 }) {
-                    Text("Go Premium")
+                    Text(Translations.get("go_premium", lang))
                 }
             },
             dismissButton = {
-                TextButton(onClick = viewModel::dismissUpsell) { Text("Later") }
+                TextButton(onClick = viewModel::dismissUpsell) { Text(Translations.get("later", lang)) }
             },
         )
     }
@@ -104,7 +103,7 @@ internal fun GameRoute(
     GameScreen(
         uiState = uiState,
         onBack = onBack,
-        onShare = { card -> shareText(context, "${card.prompt}\n\nSwipeTalk") },
+        onShare = { card -> shareText(context, "${card.prompt}\n\nSwipeTalk", lang) },
         onFavorite = { viewModel.toggleFavorite(it.id) },
         onReshuffle = viewModel::reshuffle,
         onToggleSpicy = viewModel::setSpicyMode,
@@ -131,6 +130,7 @@ private fun GameScreen(
     onRestart: () -> Unit,
 ) {
     val currentCard = uiState.currentCard
+    val lang = uiState.settings.language
 
     Column(
         modifier = Modifier
@@ -145,7 +145,7 @@ private fun GameScreen(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             IconButton(onClick = onBack) {
-                Icon(Icons.Rounded.ArrowBack, contentDescription = "Back")
+                Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Back")
             }
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Text(uiState.category?.title.orEmpty(), style = MaterialTheme.typography.titleLarge)
@@ -157,7 +157,7 @@ private fun GameScreen(
         }
 
         LinearProgressIndicator(
-            progress = uiState.progress.coerceIn(0f, 1f),
+            progress = { uiState.progress.coerceIn(0f, 1f) },
             modifier = Modifier
                 .fillMaxWidth()
                 .height(8.dp)
@@ -168,21 +168,21 @@ private fun GameScreen(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
-            AssistPill(text = "${uiState.turnLabel}'s turn")
+            AssistPill(text = "${uiState.turnLabel}'s " + Translations.get("turn", lang))
             AssistPill(
-                text = if (uiState.premiumUnlocked) "Unlimited swipes" else "${uiState.remainingDailySwipes} swipes left",
+                text = if (uiState.premiumUnlocked) Translations.get("unlimited_swipes", lang) else "${uiState.remainingDailySwipes} " + Translations.get("swipes_left", lang),
             )
         }
 
         if (uiState.completed || currentCard == null) {
             GlassPanel {
-                Text("Deck complete", style = MaterialTheme.typography.headlineMedium)
+                Text(Translations.get("deck_complete", lang), style = MaterialTheme.typography.headlineMedium)
                 Spacer(Modifier.height(8.dp))
-                Text("Shuffle again, switch category or add your own cards to keep the room going.")
+                Text(Translations.get("deck_complete_desc", lang))
                 Spacer(Modifier.height(14.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Button(onClick = onRestart) { Text("Replay") }
-                    Button(onClick = onReshuffle) { Text("Shuffle") }
+                    Button(onClick = onRestart) { Text(Translations.get("replay", lang)) }
+                    Button(onClick = onReshuffle) { Text(Translations.get("shuffle", lang)) }
                 }
             }
         } else {
@@ -199,6 +199,7 @@ private fun GameScreen(
                 spicy = uiState.settings.spicyMode,
                 drinking = uiState.settings.drinkingMode,
                 safe = uiState.settings.safeMode,
+                lang = lang,
                 onShare = { onShare(currentCard) },
                 onFavorite = { onFavorite(currentCard) },
                 onReshuffle = onReshuffle,
@@ -211,7 +212,7 @@ private fun GameScreen(
 }
 
 @Composable
-private fun SwipeDeck(
+private fun ColumnScope.SwipeDeck(
     uiState: GameUiState,
     onShare: () -> Unit,
     onFavorite: () -> Unit,
@@ -226,11 +227,12 @@ private fun SwipeDeck(
     var expanded by rememberSaveable(topCard.id) { mutableStateOf(false) }
     val haptics = LocalHapticFeedback.current
     val view = LocalView.current
+    val lang = uiState.settings.language
 
     BoxWithConstraints(
         modifier = Modifier
             .fillMaxWidth()
-            .weight(1f, fill = false),
+            .weight(1f),
     ) {
         val width = constraints.maxWidth.toFloat()
         val threshold = width * 0.24f
@@ -312,8 +314,8 @@ private fun SwipeDeck(
                         .background(
                             brush = Brush.linearGradient(
                                 colors = listOf(
-                                    uiState.category?.palette.cardStart ?: MaterialTheme.colorScheme.surface,
-                                    uiState.category?.palette.cardEnd ?: MaterialTheme.colorScheme.surface,
+                                    uiState.category?.palette?.cardStart ?: MaterialTheme.colorScheme.surface,
+                                    uiState.category?.palette?.cardEnd ?: MaterialTheme.colorScheme.surface,
                                 ),
                             ),
                         )
@@ -341,7 +343,7 @@ private fun SwipeDeck(
                                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                                     Spacer(Modifier.height(16.dp))
                                     Text(
-                                        topCard.detail + if (uiState.settings.drinkingMode) " Drinking twist: loser of the group vote takes a sip." else "",
+                                        topCard.detail + if (uiState.settings.drinkingMode) Translations.get("drinking_twist", lang) else "",
                                         color = MaterialTheme.colorScheme.secondary,
                                         textAlign = TextAlign.Center,
                                     )
@@ -354,14 +356,14 @@ private fun SwipeDeck(
                                 horizontalArrangement = Arrangement.SpaceBetween,
                             ) {
                                 ActionBubble(
-                                    icon = Icons.Rounded.ArrowBack,
-                                    label = "Skip",
+                                    icon = Icons.AutoMirrored.Rounded.ArrowBack,
+                                    label = Translations.get("skip", lang),
                                     tint = MaterialTheme.colorScheme.secondary,
                                     alpha = 0.5f + skipAlpha * 0.5f,
                                 ) { runSwipe(SwipeOutcome.SKIP) }
                                 ActionBubble(
-                                    icon = Icons.Rounded.ArrowForward,
-                                    label = "Answer",
+                                    icon = Icons.AutoMirrored.Rounded.ArrowForward,
+                                    label = Translations.get("answer", lang),
                                     tint = MaterialTheme.colorScheme.primary,
                                     alpha = 0.5f + answerAlpha * 0.5f,
                                 ) { runSwipe(SwipeOutcome.ANSWER) }
@@ -370,15 +372,15 @@ private fun SwipeDeck(
                                 modifier = Modifier.fillMaxWidth(),
                                 horizontalArrangement = Arrangement.SpaceBetween,
                             ) {
-                                TextButton(onClick = onShare) { Text("Share") }
-                                TextButton(onClick = onFavorite) { Text("Bookmark") }
-                                TextButton(onClick = { expanded = !expanded }) { Text(if (expanded) "Hide details" else "Tap to expand") }
+                                TextButton(onClick = onShare) { Text(Translations.get("share", lang)) }
+                                TextButton(onClick = onFavorite) { Text(Translations.get("bookmark", lang)) }
+                                TextButton(onClick = { expanded = !expanded }) { Text(if (expanded) Translations.get("hide_details", lang) else Translations.get("tap_to_expand", lang)) }
                             }
                         }
                     }
 
                     Text(
-                        text = "SKIP",
+                        text = Translations.get("skip", lang).uppercase(),
                         modifier = Modifier
                             .align(Alignment.TopStart)
                             .padding(24.dp)
@@ -387,7 +389,7 @@ private fun SwipeDeck(
                         fontWeight = FontWeight.Black,
                     )
                     Text(
-                        text = "ANSWER",
+                        text = Translations.get("answer", lang).uppercase(),
                         modifier = Modifier
                             .align(Alignment.TopEnd)
                             .padding(24.dp)
@@ -407,6 +409,7 @@ private fun QuickActions(
     spicy: Boolean,
     drinking: Boolean,
     safe: Boolean,
+    lang: String,
     onShare: () -> Unit,
     onFavorite: () -> Unit,
     onReshuffle: () -> Unit,
@@ -472,6 +475,22 @@ private fun ModePill(label: String, active: Boolean, onClick: () -> Unit) {
             modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
             color = if (active) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.secondary,
             fontWeight = FontWeight.Bold,
+        )
+    }
+}
+
+@Composable
+private fun GlassPanel(content: @Composable ColumnScope.() -> Unit) {
+    Surface(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(24.dp),
+        color = MaterialTheme.colorScheme.surface.copy(alpha = 0.7f),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.12f))
+    ) {
+        Column(
+            modifier = Modifier.padding(20.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            content = content
         )
     }
 }
